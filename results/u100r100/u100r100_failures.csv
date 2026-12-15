@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences
+GET,/players/[id]/stats,RemoteDisconnected('Remote end closed connection without response'),1
+GET,/leaderboard,HTTPError('503 Server Error: Service Unavailable for url: /leaderboard'),8
+GET,/leaderboard,RemoteDisconnected('Remote end closed connection without response'),1

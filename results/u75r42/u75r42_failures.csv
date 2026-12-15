@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences
+GET,/leaderboard,HTTPError('503 Server Error: Service Unavailable for url: /leaderboard'),16
+GET,/leaderboard,RemoteDisconnected('Remote end closed connection without response'),1
