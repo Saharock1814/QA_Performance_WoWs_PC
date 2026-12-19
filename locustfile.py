@@ -1,6 +1,8 @@
-from locust import HttpUser, between, task
+from locust import HttpUser, between, task, events
 import random
 import uuid
+import logging
+import requests
 
 PLAYERS_NUMBER = range(1,101)
 
@@ -52,4 +54,14 @@ class AmazingWOWPlayers(HttpUser):
         self.client.post("/players", json={"username": f"load_{uuid.uuid4().hex}"}, name="/players [create]")
 
 
-    
+@events.test_start.add_listener
+def check_server_is_on(environment, **kwargs):
+    host=AmazingWOWPlayers.host
+    try:
+        responce=requests.get(f"{host}/health", timeout=3)
+        responce.raise_for_status()
+        logging.info("Server is up: %s", responce.json())
+    except requests.RequestException as e:
+        logging.error("Server %s is not available %s, Test has stopped,", host, e)
+        environment.process_exit_code=2
+        environment.runner.quit()
