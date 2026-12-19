@@ -1,0 +1,27 @@
+Explanatory Note
+
+Hello, in this document, I would like to present my report on your test assignment and outline its structure. All results are stored in the results folder, the test code itself is in the locustfile.py , and the custom-shaped load is implemented as a separate test in the shaped_test.py file.
+
+Structure of the results:
+All results of testing and additional data keep in resuts directory: in the reports folder, you can find the first two test reports downloaded from the Locust web interface. Later, I decided to export all results directly via the terminal in both CSV and HTML formats at once, as it was a faster way to collect data across different test runs. After running all the prepared tests with user counts ranging from one to one hundred, I moved on to shaping the load profile using the LoadTestShape class. The code used for this is located in the shaped_test.py file, and the results of the shaped load runs can be found in the results folder inside the shaped_load subfolder.
+
+Please also pay attention to the bug_report file, which lists the bugs I discovered, and the list_of_knowledge_sources file, where I listed the resources I used to learn about specific Locust methods and capabilities. Additionally, you can find several terminal and Docker log files from the test runs.
+
+Regarding the use of AI: AI was employed solely for environment setup—as Locust, Python 3.14, and the gevent libraries were mutually incompatible—as well as for calculating the final report tables and translating documents.
+
+Examle of a a launch command: locust -u 83 -r 61 -t 1m --csv results/u83r61/u83r61 --html results/u83r61/u83r61.html --headless
+
+---
+
+Пояснительная записка
+
+Здравствуйте, в этом документе хочу изложить мой отчёт по вашему тестовому заданию и его структуру. Все результаты хранятся в папке results, сам код тестов — в файле locustfile.py, а сформированная нагрузка в отдельном тесте — в файле shaped_test.py.
+
+Структура результатов:
+Все результаты тестирования и сопроводительные документы находятся в папке results: в папке reports вы можете найти два первых отчёта о выполненных тестах, скачанные с веб-интерфейса Locust. Позже я решил выгружать через терминал все результаты сразу в CSV и HTML форматах — так было быстрее получать данные по разным прогонам. После выполнения всех подготовленных тестов с нагрузкой от одного до ста пользователей я перешёл к формированию профиля нагрузки с использованием класса LoadTestShape. Код для этого находится в файле shaped_test.py, а результаты выполнения сформированной нагрузки — в папке results, во вложенной директории shaped_load.
+
+Также прошу обратить внимание на файл bug_report, где указаны найденные баги, и файл list_of_knowledge_sources, где перечислены источники, из которых я брал информацию по отдельным методам и возможностям Locust. Помимо этого, в архиве есть несколько файлов с логами прогонов из терминала и Docker.
+
+Об использовании AI: AI применялся только для настройки окружения так как Locust, Python 3.14 и библиотека gevent не были совместимы между собой, для расчетов итоговой таблицы отчета и переводов документов.
+
+Пример команды для запуска: locust -u 83 -r 61 -t 1m --csv results/u83r61/u83r61 --html results/u83r61/u83r61.html --headless
